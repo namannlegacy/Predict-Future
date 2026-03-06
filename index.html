@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Predictor | Trusted by 8M+</title>
+    <style>
+        :root {
+            --primary-color: #f39c12;
+            --bg-color: #0b0b0b;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --accent-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 420px;
+            width: 90%;
+            border: 1px solid #333;
+            margin-bottom: 20px;
+        }
+
+        /* Trust Badges */
+        .trust-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            background: #222;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .stat-item { font-size: 12px; font-weight: bold; }
+        .stat-item span { display: block; color: var(--primary-color); font-size: 18px; }
+
+        h1 { font-size: 24px; color: var(--primary-color); margin: 10px 0; }
+        
+        .input-group { margin: 20px 0; }
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background: #000;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary-color); outline: none; }
+
+        button {
+            background: var(--primary-color);
+            color: black;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 85%;
+            font-size: 16px;
+        }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(243, 156, 18, 0.4); }
+
+        /* Testimonial Section */
+        .testimonials {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-style: italic;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #27ae6022;
+            border: 1px solid var(--accent-color);
+            display: none;
+        }
+
+        .verified-tick { color: #3498db; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="trust-stats">
+        <div class="stat-item"><span>128K+</span>Users Today</div>
+        <div class="stat-item"><span>98%</span>Accuracy</div>
+        <div class="stat-item"><span>8M+</span>Reach <span class="verified-tick">✔</span></div>
+    </div>
+
+    <h1>Future Predictor 🔮</h1>
+    <p style="font-size: 13px; opacity: 0.7;">Based on Psychology & Behavioral Patterns</p>
+    
+    <div class="input-group">
+        <input type="number" id="userAge" placeholder="Enter your age...">
+    </div>
+    
+    <button onclick="predictFuture()">Reveal My Future</button>
+
+    <div id="result"></div>
+</div>
+
+<div class="testimonials" id="testimonial-box">
+    "Bhai! Bilkul sahi bataya, mera career shift sach mein issi saal hua. Recommended! ⭐⭐⭐⭐⭐" 
+    <br><span style="font-weight: bold; font-style: normal; opacity: 0.6;">- Rohan K. (Mumbai)</span>
+</div>
+
+<script>
+    const reviews = [
+        { text: "Bhai! Bilkul sahi bataya, mera career shift sach mein issi saal hua. ⭐⭐⭐⭐⭐", user: "Rohan K. (Mumbai)" },
+        { text: "I was shocked! Relationship prediction exact match kar gayi. Trust this tool. 🔥", user: "Sneha V. (Delhi)" },
+        { text: "Scientific aur logical results hain. Waste of time nahi hai. 💯", user: "Amit S. (Bangalore)" }
+    ];
+
+    let currentReview = 0;
+    function rotateReviews() {
+        currentReview = (currentReview + 1) % reviews.length;
+        document.getElementById('testimonial-box').innerHTML = `"${reviews[currentReview].text}" <br><span style="font-weight: bold; font-style: normal; opacity: 0.6;">- ${reviews[currentReview].user}</span>`;
+    }
+    setInterval(rotateReviews, 4000);
+
+    function predictFuture() {
+        const age = document.getElementById('userAge').value;
+        const resultDiv = document.getElementById('result');
+        
+        if (!age || age < 1) { 
+            alert("Age toh daalo!"); 
+            return; 
+        }
+
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "<b>Analyzing your pattern...</b>";
+        
+        const predictions = [
+            "Agle 6 mahine struggle ke hain par result life-changing hoga.",
+            "Aapki life mein ek naya 'person' aane wala hai jo sab badal dega.",
+            "Finance ke maamle mein ye saal aapka sabse best hone wala hai.",
+            "Career mein ek bada jump dikh raha hai, bas patience rakhein.",
+            "Purana koi dost wapas aayega aur ek naya raasta dikhayega.",
+            "Jo cheez aap kaafi time se plan kar rahe ho, uska sahi waqt ab aaya hai.",
+            "Ek unexpected travel plan banega jo aapka mindset change kar dega.",
+            "Relationship status mein bada badlav aane ke chances hain.",
+            "Aapka koi secret project jaldi hi viral hone wala hai.",
+            "Doston ke saath milkar kuch naya start karne ka sahi time hai.",
+            "Health par thoda dhyan dein, energy levels boost karne ki zarurat hai.",
+            "Ghar mein koi badi khushkhabri aane wali hai.",
+            "Self-growth par focus karein, 3 mahine mein transformation dikhega.",
+            "Investment se profit hone ke strong chances ban rahe hain.",
+            "Purani galtiyon se seekh kar ek fresh start karne ka mauka milega.",
+            "Aapki creativity aapko ek naya source of income degi.",
+            "Social media par aapki reach sudden increase hone wali hai.",
+            "Kisi ki advice ko ignore na karein, wo aapke kaam aayegi.",
+            "Overthinking band karein, rasta apne aap saaf ho jayega.",
+            "Ek purana shauk (hobby) aapka career ban sakta hai.",
+            "Agli trip aapke liye kaafi spiritually rewarding hogi.",
+            "Life mein discipline laane se hi bade results milenge.",
+            "Aapko kisi bade platform par showcase hone ka mauka milega.",
+            "Choti-choti jeet ko celebrate karein, badi success raste mein hai.",
+            "Koi aisa insaan milega jo aapka vision clear kar dega.",
+            "Property ya vehicle lene ke yog ban rahe hain.",
+            "Skills upgrade karne ka ye best time hai, wait mat karein.",
+            "Negative logon se door rahein, aapka aura change ho raha hai.",
+            "Ek purana legal ya family issue solve hone wala hai.",
+            "Aapki mehnat ka phal milne ka waqt kareeb hai.",
+            "Mental peace ke liye meditation ya break lena zaruri hai.",
+            "Ek unexpected call aapka pura din badal degi.",
+            "Personal branding par kaam karein, log aapko notice kar rahe hain.",
+            "Risk lene se mat darein, calculated risk hi success degi.",
+            "Confidence badhega aur log aapki baaton se impress honge.",
+            "Late night work pay off karega, result amazing hoga.",
+            "Aapka focus shift ho raha hai, sahi direction mein ja rahe ho.",
+            "Family support se koi bada kaam pura hoga.",
+            "Ek naya passion project start hoga jo dil ke kareeb hai.",
+            "Purani yaadein peeche chhod kar aage badhne ka time hai.",
+            "Koi hidden talent bahar aayega jo sabko hairan kar dega.",
+            "Aapki networking skills aapko naye opportunities dilwayegi.",
+            "Sabar rakhein, jo aapka hai wo aapko hi milega.",
+            "Financial stability aane wali hai, fizool kharchi kam karein.",
+            "Body language par kaam karein, personality magnetic banegi.",
+            "Ek mentor milne wala hai jo career guide karega.",
+            "Morning routine change karein, productivity 2x ho jayegi.",
+            "Kisi purane dushman se dosti hone ke chances hain.",
+            "Aapki intuition (inner voice) is waqt bilkul sahi hai.",
+            "Ek naya gadget ya technology aapka kaam asaan karegi.",
+            "Loneliness ko solitude mein badlein, bahut kuch seekhenge.",
+            "Public speaking ya leadership ka mauka milega.",
+            "Aapke idea ko funding ya support milne wala hai.",
+            "Life mein ek bada spiritual shift aane wala hai.",
+            "Time management seekhna aapki priority honi chahiye.",
+            "Log aapki advice maangne aayenge, stay humble.",
+            "Ek short trip par jaein, mental burnout se bachenge.",
+            "Apni roots se judne ka waqt hai, family ko time dein.",
+            "Aapki physical fitness dekh kar log inspire honge.",
+            "Social circle chota rakhein par quality logon ke saath.",
+            "Ek bada surprise gift milne wala hai.",
+            "Aapki honesty aapko mushkil se bahar nikalegi.",
+            "Consistency hi aapka sabse bada weapon hai.",
+            "Naye environment mein settle hone ka mauka milega.",
+            "Ek aisi opportunity aayegi jise pehle ignore kiya tha.",
+            "Digital detox karein, focus wapas laut aayega.",
+            "Aapki soft skills aapko promotions dilwayegi.",
+            "Dukh ke din khatam ho rahe hain, positivity par focus rakhein.",
+            "Ek naya language ya skill seekhne se raste khulenge.",
+            "Journaling start karein, thoughts clear honge.",
+            "Aapki style aur dressing sense change hone wali hai.",
+            "Koi aapko secretly admire kar raha hai.",
+            "Work-life balance banaye rakhein, burnout se bachein.",
+            "Ek naya business idea dimag mein aayega, execute karein.",
+            "Aapki mehnat dekh kar parents proud feel karenge.",
+            "Bachpan ka koi sapna ab pura hone wala hai.",
+            "Apni communication par kaam karein, impact bada hoga.",
+            "Ek unexpected source se paisa aane wala hai.",
+            "Aaj jo mehnat kar rahe ho, 2 saal baad uska phal milega.",
+            "Aapka calm nature hi aapki sabse badi power hai.",
+            "Kisi bade event ka part banne ka mauka milega.",
+            "Zindagi aapko ek second chance dene wali hai.",
+            "Aapki thinking process advance ho rahi hai.",
+            "Environment badalne se hi progress start hogi.",
+            "Trust issues solve honge, rishte sudhar jayenge.",
+            "Apne aap ko compare karna band karein, aap unique ho.",
+            "Future planning ke liye ye mahina kaafi important hai.",
+            "Koi badi responsibility milne wali hai, ready rahein."
+        ];
+
+        setTimeout(() => {
+            // Uniqueness logic using age + random index
+            const randomIndex = (parseInt(age) + Math.floor(Math.random() * predictions.length)) % predictions.length;
+            let msg = predictions[randomIndex];
+            
+            resultDiv.innerHTML = `✨ <b>Prediction:</b> ${msg}<br><br><small>Follow <b>@namannlegacy</b> for detailed remedies.</small>`;
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
